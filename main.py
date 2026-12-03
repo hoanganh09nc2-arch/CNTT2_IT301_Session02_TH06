@@ -26,7 +26,7 @@ def view_menu(book):
     print("1. Toàn bộ kèm số dư  2. k giao dịch gần nhất")
     choice = input("Chọn cách xem: ").strip()
     if choice == "1":
-        balances = running_balances(book) 
+        balances = running_balances(book)  
         for tx, current in zip(book, balances):
             print(f"{format_tx(tx)} | số dư {money(current)}")
     elif choice == "2":
@@ -79,7 +79,7 @@ def benchmark_menu():
     previous_ms = None
     for n, ms, size in benchmark(SIZES):
         if previous_ms:
-            print(f"{n} | {ms:.2f} (x{ms / previous_ms:.1f}) | {size}")  
+            print(f"{n} | {ms:.2f} (x{ms / previous_ms:.1f}) | {size}")  # hệ số so với dòng trước
         else:
             print(f"{n} | {ms:.2f} | {size}")
         previous_ms = ms
@@ -92,7 +92,7 @@ def main():
         show_menu()
         try:
             choice = input("Chọn chức năng (1-5): ").strip()
-        except EOFError:  
+        except EOFError:  # hết dữ liệu nhập thì thoát êm
             break
         if choice == "1":
             view_menu(book)
